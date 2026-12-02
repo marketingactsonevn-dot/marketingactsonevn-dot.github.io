@@ -20,10 +20,13 @@
       const saved = localStorage.getItem(CHECK_KEY);
       if (saved) checkedMap = JSON.parse(saved);
     } catch {}
-    if (location.hash) {
+    const syncHash = () => {
       const h = location.hash.slice(1);
-      if (SOP_SECTIONS.some(s => s.id === h)) activeSec = h;
-    }
+      if (h && SOP_SECTIONS.some(s => s.id === h)) activeSec = h;
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
   });
 
   const suiteApps = $derived.by((): StudioAppEntry[] => {
