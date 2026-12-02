@@ -301,7 +301,7 @@
       </div>
       <div class="hub-cmd-foot">
         <span>↑↓ navigate · ↵ open · ESC close</span>
-        <span>STUDIO.DS v1.0</span>
+        <span>actsone.production v1.0</span>
       </div>
     </div>
   </div>

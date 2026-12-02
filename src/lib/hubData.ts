@@ -92,9 +92,9 @@ export const STUDIO_MODULES: AppModuleCard[] = [
     status: { vi: 'KHUNG SOP · SẴN SÀNG', en: 'FRAMEWORK · READY', ko: '프레임워크 · 준비됨' },
     tag: 'Team Rules',
     summary: {
-      vi: 'Quy tắc vận hành chuẩn theo từng đầu việc của team (Plan, Shooting, Design/Retouch, Content, Đăng bài, QC) — khung chuẩn STUDIO.DS sẵn sàng điền nội dung nội bộ.',
-      en: 'Standard operating procedures & per-task checklists across Planning, Shooting, Design/Retouch, Content, Publishing and QC — STUDIO.DS framework ready for team rules.',
-      ko: '팀 업무별 표준 운영 절차(기획, 촬영, 디자인/리터칭, 콘텐츠, 발행, QC) — 팀 규칙을 바로 채울 수 있는 STUDIO.DS 프레임워크.',
+      vi: 'Quy tắc vận hành chuẩn theo từng đầu việc của team (Plan, Shooting, Design/Retouch, Content, Đăng bài, QC) — khung chuẩn actsone.production v1.0 sẵn sàng điền nội dung nội bộ.',
+      en: 'Standard operating procedures & per-task checklists across Planning, Shooting, Design/Retouch, Content, Publishing and QC — actsone.production v1.0 framework ready for team rules.',
+      ko: '팀 업무별 표준 운영 절차(기획, 촬영, 디자인/리터칭, 콘텐츠, 발행, QC) — 팀 규칙을 바로 채울 수 있는 actsone.production v1.0 프레임워크.',
     },
     specs: ['6 Chapters', 'Task Checklists', 'Cross-App Links', 'VI · EN · KR'],
     quickLinks: [

@@ -117,7 +117,7 @@
       <div class="hub-hero-right">
         <div class="hub-tele-head">
           <span class="hub-tele-live"><span class="ds-live-dot"></span> SUITE TELEMETRY</span>
-          <span>STUDIO.DS v1.0</span>
+          <span>actsone.production v1.0</span>
         </div>
 
         <div class="hub-matrix">

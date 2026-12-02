@@ -14,7 +14,7 @@
   <div class="ds-sb-l">
     <span class="ds-sb-mode">{modeLabel}</span>
     <span>{termPath}</span>
-    <span class="ds-sb-dim ds-hide-sm">STUDIO.DS v1.0</span>
+    <span class="ds-sb-dim ds-hide-sm">actsone.production v1.0</span>
   </div>
 
   <div class="ds-sb-m ds-hide-md">

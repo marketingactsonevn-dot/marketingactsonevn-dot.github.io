@@ -1,6 +1,6 @@
 # ActsOne Studio Hub (`marketingactsonevn-dot.github.io`)
 
-Central **STUDIO.DS v1.0** portal & Team SOP workspace unifying all four studio applications on one shared origin (`https://marketingactsonevn-dot.github.io/`):
+Central **actsone.production v1.0** portal & Team SOP workspace unifying all four studio applications on one shared origin (`https://marketingactsonevn-dot.github.io/`):
 
 | Route / App | URL | Role |
 |---|---|---|
