@@ -1,0 +1,45 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../vendor/studio-ds/tokens.css';
+import '../vendor/studio-ds/skins.css';
+import '../vendor/studio-ds/base.css';
+import '../vendor/studio-ds/components.css';
+import '../styles/hub.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const favicon =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23181817'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%2354C7C0'%3E~/%3C/text%3E%3C/svg%3E";
+---
+<!doctype html>
+<html lang="vi" data-skin="neutral">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={favicon} />
+    <link rel="alternate" type="application/json" title="Studio Suite Registry" href="/studio-registry.json" />
+    <link rel="alternate" type="text/plain" title="Studio Suite LLMs Index" href="/llms.txt" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('actsone_studio_theme') || localStorage.getItem('kv_archive_theme');
+        if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+        var l = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('actsone_studio_lang') || localStorage.getItem('kv_archive_lang') || '').toLowerCase();
+        if (l === 'en' || l === 'ko' || l === 'vi') document.documentElement.lang = l;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

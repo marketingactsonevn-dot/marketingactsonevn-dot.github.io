@@ -1,0 +1,243 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { STUDIO_MODULES } from '../lib/hubData';
+  import { hub, LANG_SHORT } from '../lib/studio.svelte';
+  import { getStudioApps, type StudioAppEntry } from '../vendor/studio-ds/shell.js';
+  import StudioStatusBar from './StudioStatusBar.svelte';
+  import StudioTopBar from './StudioTopBar.svelte';
+
+  let clientReady = $state(false);
+  let liveQ = $state('');
+
+  onMount(() => {
+    hub.init();
+    clientReady = true;
+  });
+
+  const suiteApps = $derived.by((): StudioAppEntry[] => {
+    void clientReady;
+    return getStudioApps({ activeId: 'hub', homeUrl: '/', hubUrl: '/' });
+  });
+
+  const filteredModules = $derived.by(() => {
+    const q = liveQ.trim().toLowerCase();
+    if (!q) return STUDIO_MODULES;
+    const toks = q.split(/\s+/).filter(Boolean);
+    return STUDIO_MODULES.filter(m => {
+      const hay = `${m.title} ${m.code} ${m.tag} ${m.keywords.join(' ')} ${m.summary[hub.lang]}`.toLowerCase();
+      return toks.every(tk => hay.includes(tk));
+    });
+  });
+
+  const copy = $derived(
+    hub.lang === 'en'
+      ? {
+          kicker: 'ACTSONE STUDIO // UNIFIED CREATIVE & PRODUCTION SUITE',
+          title: 'Studio Command Hub',
+          lead: 'One unified gateway connecting brand KV guidelines, BCPP production handbook, Brand Image Studio and Team SOP. Theme (Daylight ↔ Midnight) and language sync automatically across every app on this origin.',
+          promptPh: 'filter module or type hince, bcpp, studio, sop…',
+          openBtn: 'open app',
+          aiKicker: 'AI AGENT ROOT ROUTER // ZERO-JS MACHINE ENDPOINTS',
+          aiDesc: 'AI agents read /studio-registry.json or /llms.txt at the root origin to discover every connected workspace and its isolated data schema.',
+        }
+      : hub.lang === 'ko'
+        ? {
+            kicker: 'ACTSONE STUDIO // 통합 크리에이티브 & 프로덕션 스위트',
+            title: 'Studio Command Hub',
+            lead: '브랜드 KV 가이드라인, BCPP 운영 매뉴얼, Brand Image Studio 및 팀 SOP를 하나로 연결하는 중앙 허브입니다. 테마(Daylight ↔ Midnight)와 언어가 모든 앱에 자동 동기화됩니다.',
+            promptPh: '모듈 검색: hince, bcpp, studio, sop…',
+            openBtn: '앱 열기',
+            aiKicker: 'AI 에이전트 루트 라우터 // ZERO-JS 머신 엔드포인트',
+            aiDesc: 'AI 에이전트는 루트의 /studio-registry.json 또는 /llms.txt를 읽어 연결된 모든 워크스페이스로 정확히 라우팅합니다.',
+          }
+        : {
+            kicker: 'ACTSONE STUDIO // CỔNG ĐIỀU HÀNH SẢN XUẤT & SÁNG TẠO HỢP NHẤT',
+            title: 'Studio Command Hub',
+            lead: 'Một cổng trung tâm kết nối toàn bộ sổ tay KV & nhận diện thương hiệu, Sổ tay vận hành BCPP, BCPP Brand Image Studio và Quy tắc vận hành Team SOP. Chế độ sáng/tối và ngôn ngữ đồng bộ liền mạch trên tất cả các app.',
+            promptPh: 'lọc nhanh: hince, bbia, bcpp, studio, sop…',
+            openBtn: 'mở app',
+            aiKicker: 'GIAO THỨC AI AGENT // ĐIỂM TRUY CẬP ZERO-JS TẬP TRUNG',
+            aiDesc: 'AI Agent đọc /studio-registry.json hoặc /llms.txt ngay tại root để điều hướng đúng sang từng app và cây dữ liệu riêng của từng thương hiệu.',
+          }
+  );
+</script>
+
+<StudioTopBar activeApp="hub" termPath="~/studio/hub" />
+
+<!-- Mobile 5-app strip (<= 720px) -->
+<div class="hub-mobile-suite">
+  <nav class="ds-app-switch" aria-label="Switch studio application">
+    {#each suiteApps as app (app.id)}
+      <a
+        class="ds-app-btn"
+        class:is-active={app.id === 'hub'}
+        href={app.url}
+        data-app-id={app.id}
+        aria-current={app.id === 'hub' ? 'page' : undefined}
+      >
+        {app.label}
+      </a>
+    {/each}
+  </nav>
+</div>
+
+<main class="hub-page">
+  <!-- Asymmetric Studio Hub Masthead -->
+  <section class="hub-hero ds-sheet">
+    <div class="hub-hero-grid">
+      <div class="hub-hero-left">
+        <div class="ds-kicker">{copy.kicker}</div>
+        <h1 class="hub-title">{copy.title}<span class="ds-cursor" aria-hidden="true"></span></h1>
+        <p class="hub-lead">{copy.lead}</p>
+
+        <div class="hub-prompt">
+          <span class="hub-prompt-pre">studio@hub:~$ open</span>
+          <input
+            bind:value={liveQ}
+            class="hub-prompt-in"
+            type="search"
+            placeholder={copy.promptPh}
+            autocomplete="off"
+          />
+          {#if liveQ}
+            <button type="button" class="ds-btn ds-btn-sm" onclick={() => { liveQ = ''; }}>clear</button>
+          {/if}
+        </div>
+
+        <div class="hub-quick-row">
+          {#each STUDIO_MODULES as m (m.id)}
+            <a class="hub-quick-chip" href={m.url}>
+              <span class="hub-keycap">{m.keyNum}</span>
+              <span>{m.code}</span>
+            </a>
+          {/each}
+        </div>
+      </div>
+
+      <div class="hub-hero-right">
+        <div class="hub-tele-head">
+          <span class="hub-tele-live"><span class="ds-live-dot"></span> SUITE TELEMETRY</span>
+          <span>STUDIO.DS v1.0</span>
+        </div>
+
+        <div class="hub-matrix">
+          <div class="hub-cell">
+            <div class="hub-cell-k">MODULES</div>
+            <div class="hub-cell-v">04 APPS</div>
+          </div>
+          <div class="hub-cell">
+            <div class="hub-cell-k">ORIGIN</div>
+            <div class="hub-cell-v">SAME-HOST</div>
+          </div>
+          <div class="hub-cell">
+            <div class="hub-cell-k">LIGHTING SYNC</div>
+            <div class="hub-cell-v">{hub.theme === 'dark' ? 'MIDNIGHT' : 'DAYLIGHT'}</div>
+          </div>
+          <div class="hub-cell">
+            <div class="hub-cell-k">LANG SYNC</div>
+            <div class="hub-cell-v">{LANG_SHORT[hub.lang]} · VI/EN/KR</div>
+          </div>
+          <div class="hub-cell">
+            <div class="hub-cell-k">TOPBAR / RAIL</div>
+            <div class="hub-cell-v">56PX / 28PX</div>
+          </div>
+          <div class="hub-cell">
+            <div class="hub-cell-k">AI ROUTER</div>
+            <div class="hub-cell-v">ZERO-JS</div>
+          </div>
+        </div>
+
+        <div class="hub-curl">
+          <span>$ curl /studio-registry.json</span>
+          <button
+            type="button"
+            class="hub-curl-btn"
+            onclick={() => hub.copy('curl -s https://marketingactsonevn-dot.github.io/studio-registry.json', 'Copied curl /studio-registry.json')}
+          >
+            COPY
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Connected App Modules -->
+  <section class="hub-grid" id="apps" aria-label="Connected Studio Applications">
+    {#each filteredModules as mod (mod.id)}
+      <article class="hub-card" data-accent={mod.accentStyle} data-module={mod.id}>
+        <div class="hub-card-rail">
+          <span class="hub-card-code">{mod.code}</span>
+          <span class="hub-card-status">
+            <span class="hub-status-dot"></span>
+            {mod.status[hub.lang]}
+          </span>
+        </div>
+
+        <div class="hub-card-body">
+          <div class="hub-card-top">
+            <div>
+              <div class="hub-card-tag">{mod.tag}</div>
+              <h2 class="hub-card-title">{mod.title}</h2>
+            </div>
+            <span class="hub-card-key" title={`Press ${mod.keyNum} to open`}>[{mod.keyNum}]</span>
+          </div>
+
+          <p class="hub-card-desc">{mod.summary[hub.lang]}</p>
+
+          <div class="hub-card-specs">
+            {#each mod.specs as sp, i}
+              {#if i > 0}<span class="hub-sep">/</span>{/if}
+              <span>{sp}</span>
+            {/each}
+          </div>
+
+          <div class="hub-card-actions">
+            <a class="ds-btn ds-btn-primary hub-card-cta" href={mod.url}>
+              $ {copy.openBtn} ↗
+            </a>
+            {#each mod.quickLinks as ql}
+              <a class="ds-btn ds-btn-sm" href={ql.url}>{ql.label}</a>
+            {/each}
+          </div>
+        </div>
+      </article>
+    {/each}
+  </section>
+
+  <!-- Unified AI Agent Discovery Endpoints -->
+  <section class="ds-sheet hub-ai-sheet">
+    <div class="ds-spec-rail">
+      <div class="ds-spec-rail-l">
+        <span>MODE: <b>FEDERATED STATIC SUITE</b></span>
+        <span class="ds-hide-sm">STORAGE: <b>actsone_studio_theme · actsone_studio_lang</b></span>
+      </div>
+      <div class="ds-spec-rail-r">
+        <span class="hub-tele-live"><span class="ds-live-dot"></span> AI READY</span>
+      </div>
+    </div>
+    <div class="hub-ai-inner">
+      <div class="ds-kicker">{copy.aiKicker}</div>
+      <p class="hub-ai-desc">{copy.aiDesc}</p>
+      <div class="hub-ep-grid">
+        <a class="hub-ep" href="/studio-registry.json" target="_blank" rel="noopener">
+          <span class="hub-ep-path">/studio-registry.json</span>
+          <span class="hub-ep-desc">Master suite registry JSON listing all 4 apps &amp; shell contract</span>
+        </a>
+        <a class="hub-ep" href="/llms.txt" target="_blank" rel="noopener">
+          <span class="hub-ep-path">/llms.txt</span>
+          <span class="hub-ep-desc">Root llmstxt.org directory routing AI agents to each sub-app</span>
+        </a>
+        <a class="hub-ep" href="https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/brands.json" target="_blank" rel="noopener">
+          <span class="hub-ep-path">/KV-Guideline-Hub/brands.json</span>
+          <span class="hub-ep-desc">hince &amp; BBIA isolated brand guideline registry</span>
+        </a>
+        <a class="hub-ep" href="https://marketingactsonevn-dot.github.io/bcpp-brand-day/developer/" target="_blank" rel="noopener">
+          <span class="hub-ep-path">/bcpp-brand-day/developer/</span>
+          <span class="hub-ep-desc">BCPP Brand Image Studio developer &amp; MCP server kit</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<StudioStatusBar modeLabel="HUB" termPath="~/studio/hub" hintText="1-4 jump" />
