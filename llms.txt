@@ -1,0 +1,20 @@
+# ActsOne Studio Hub — Unified Creative & Production Suite
+
+> Federated STUDIO.DS v1.0 workspace hosted on https://marketingactsonevn-dot.github.io/
+> Shared localStorage state across all connected apps:
+> - Theme: `actsone_studio_theme` (`light` | `dark`)
+> - Language: `actsone_studio_lang` (`vi` | `en` | `ko`)
+
+## Connected Applications
+
+- [Studio Hub Launcher](https://marketingactsonevn-dot.github.io/): Central portal, quick-jump command palette and AI Agent root router.
+- [KV.ARCHIVE](https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/): Multi-brand KV & Design Guideline console (`hince` & `BBIA`, 103 dossiers, 8px grids, 4 cover types, visual-first SNS giveaways).
+  - Brand Registry JSON: https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/brands.json
+  - Root LLMs Index: https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/llms.txt
+- [BCPP Knowledge](https://marketingactsonevn-dot.github.io/BCPP-Knowledge/): Beauty Content Partnership Program operational handbook & 18 Agent Skills.
+- [BCPP Brand Image Studio](https://marketingactsonevn-dot.github.io/bcpp-brand-day/): Light Table creative studio, Fitting Room, Shooting Planner, PDF & Sheets sync.
+- [Team SOP](https://marketingactsonevn-dot.github.io/sop/): Standard operating procedures & task checklists workspace.
+
+## Machine-Readable Registry
+
+- [Studio Suite Registry JSON](https://marketingactsonevn-dot.github.io/studio-registry.json)
