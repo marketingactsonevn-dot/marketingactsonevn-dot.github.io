@@ -1,6 +1,6 @@
 # ActsOne Studio Hub — Unified Creative & Production Suite
 
-> Federated STUDIO.DS v1.0 workspace hosted on https://marketingactsonevn-dot.github.io/
+> Federated actsone.production v1.0 workspace hosted on https://marketingactsonevn-dot.github.io/
 > Shared localStorage state across all connected apps:
 > - Theme: `actsone_studio_theme` (`light` | `dark`)
 > - Language: `actsone_studio_lang` (`vi` | `en` | `ko`)
