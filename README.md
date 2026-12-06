@@ -1,6 +1,6 @@
 # ActsOne Studio Hub (`marketingactsonevn-dot.github.io`)
 
-Central **actsone.production v1.0** portal & Team SOP workspace unifying all four studio applications on one shared origin (`https://marketingactsonevn-dot.github.io/`):
+Central **actsone.production v1.0** portal unifying all four studio applications on one shared origin (`https://marketingactsonevn-dot.github.io/`):
 
 | Route / App | URL | Role |
 |---|---|---|
@@ -8,7 +8,7 @@ Central **actsone.production v1.0** portal & Team SOP workspace unifying all fou
 | `kv` **KV.ARCHIVE** | https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/ | Multi-brand KV & Design Guideline console (`hince` + `BBIA`) |
 | `bcpp` **BCPP Knowledge** | https://marketingactsonevn-dot.github.io/BCPP-Knowledge/ | BCPP production handbook & 18 Agent Skills |
 | `studio` **BCPP Brand Image Studio** | https://marketingactsonevn-dot.github.io/bcpp-brand-day/ | Light Table, Fitting Room, Shoot Planner & PDF/Sheets sync |
-| `sop` **Team SOP** | https://marketingactsonevn-dot.github.io/sop/ | Task-by-task operating rules & interactive checklists |
+| `sop` **Team SOP** | https://marketingactsonevn-dot.github.io/sop/ | Team processes, roles & checklists — separate app since 05/12/2026 (`apps/team-sop`, repo `sop`) |
 
 ## Shared Cross-App Sync
 - Theme: `localStorage.actsone_studio_theme` (`light` | `dark`)

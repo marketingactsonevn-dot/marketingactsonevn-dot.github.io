@@ -89,281 +89,73 @@ export const STUDIO_MODULES: AppModuleCard[] = [
     accentStyle: 'sop',
     title: 'Team SOP',
     url: '/sop/',
-    status: { vi: 'KHUNG SOP · SẴN SÀNG', en: 'FRAMEWORK · READY', ko: '프레임워크 · 준비됨' },
+    status: { vi: 'ĐÃ CHỐT 06/12 · VI/EN/KR', en: 'APPROVED 06/12 · VI/EN/KR', ko: '06/12 확정 · VI/EN/KR' },
     tag: 'Team Rules',
     summary: {
-      vi: 'Quy tắc vận hành chuẩn theo từng đầu việc của team (Plan, Shooting, Design/Retouch, Content, Đăng bài, QC) — khung chuẩn actsone.production v1.0 sẵn sàng điền nội dung nội bộ.',
-      en: 'Standard operating procedures & per-task checklists across Planning, Shooting, Design/Retouch, Content, Publishing and QC — actsone.production v1.0 framework ready for team rules.',
-      ko: '팀 업무별 표준 운영 절차(기획, 촬영, 디자인/리터칭, 콘텐츠, 발행, QC) — 팀 규칙을 바로 채울 수 있는 actsone.production v1.0 프레임워크.',
+      vi: 'Sổ tay vận hành của team: 9 chương quy trình, 8 chương vận hành 2027 (tổ chức, gửi việc, KPI, phân quyền, lộ trình, người mới, quy tắc file, ngân sách), trang Đầu việc, vai trò 6 thành viên, chart và checklist.',
+      en: 'Team operating handbook: 9 process chapters, 8 operations chapters for 2027 (organisation, sending work, KPIs, decision rights, career path, new hires, file rules, budget), task types, 6 member roles, charts and checklists.',
+      ko: '팀 운영 핸드북: 프로세스 9개 챕터, 2027 운영 8개 챕터(조직, 업무 요청, KPI, 권한, 성장 경로, 신규 입사, 파일 규칙, 예산), 업무 유형, 6명 역할, 차트와 체크리스트.',
     },
-    specs: ['6 Chapters', 'Task Checklists', 'Cross-App Links', 'VI · EN · KR'],
+    specs: ['17 Chapters', '26 Task types', '6 Roles', 'VI · EN · KR'],
     quickLinks: [
-      { label: '#general', url: '/sop/#general' },
-      { label: '#planning', url: '/sop/#planning' },
-      { label: '#design', url: '/sop/#design' },
-      { label: '#qc', url: '/sop/#qc' },
+      { label: '/team', url: '/sop/team/' },
+      { label: '/dau-viec', url: '/sop/dau-viec/' },
+      { label: '/gui-viec', url: '/sop/gui-viec/' },
+      { label: '/hau-ky', url: '/sop/hau-ky/' },
     ],
-    keywords: ['sop', 'quy tac', 'team', 'checklist', 'qc', 'rule', 'van hanh', 'retouch', 'publish', 'handover'],
+    keywords: ['sop', 'quy tac', 'team', 'checklist', 'qc', 'rule', 'van hanh', 'pop-up', 'gwp', 'model', 'planning', 'hau ky', 'dau viec', 'gui viec', 'kpi', 'lead', 'ngan sach'],
   },
 ];
 
+// Light index of the standalone Team SOP app (apps/team-sop) — feeds the ⌘K palette only.
 export interface SopSection {
   id: string;
   num: string;
   title: Record<StudioLang, string>;
   owner: string;
   summary: Record<StudioLang, string>;
-  linkedApps: { label: string; url: string }[];
-  checklist: Record<StudioLang, string[]>;
-  slotNote: Record<StudioLang, string>;
 }
 
+const sop = (id: string, num: string, owner: string, vi: string, en: string, ko: string, sVi: string, sEn: string, sKo: string): SopSection =>
+  ({ id, num, owner, title: { vi, en, ko }, summary: { vi: sVi, en: sEn, ko: sKo } });
+
 export const SOP_SECTIONS: SopSection[] = [
-  {
-    id: 'general',
-    num: '00',
-    title: {
-      vi: 'Nguyên tắc chung, Đặt tên & Phân quyền',
-      en: 'Core Principles, Naming & Ownership',
-      ko: '공통 원칙, 네이밍 및 권한',
-    },
-    owner: 'ALL TEAM',
-    summary: {
-      vi: 'Khung quy ước chung cho toàn team: nguồn sự thật duy nhất (Single Source of Truth), quy tắc đặt tên file/folder, quy ước giao tiếp và ranh giới duyệt trước khi publish.',
-      en: 'Shared studio baseline: single source of truth, file & folder naming convention, handoff communication rules and approval gates before publishing.',
-      ko: '팀 전체 공통 기준: 단일 진실 공급원, 파일/폴더 네이밍 규칙, 핸드오프 및 발행 전 승인 게이트.',
-    },
-    linkedApps: [
-      { label: 'BCPP Knowledge', url: 'https://marketingactsonevn-dot.github.io/BCPP-Knowledge/' },
-      { label: 'KV.ARCHIVE', url: 'https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/' },
-    ],
-    checklist: {
-      vi: [
-        'Mọi claim sản phẩm, tên màu/shade và tên dòng đều đối chiếu từ catalog gốc trước khi đưa vào thiết kế hoặc caption.',
-        'Đọc dữ liệu live trước khi ghi lên Google Sheets / Drive; không suy đoán theo số thứ tự hàng.',
-        'Không tự ý publish/gửi ra kênh chính thức khi chưa qua bước duyệt cuối của người phụ trách.',
-      ],
-      en: [
-        'Verify every product claim, shade code and line name against the official catalog before designing or writing copy.',
-        'Read live data before updating Google Sheets / Drive; key by UUID / Request ID rather than row number.',
-        'Never publish or send to official channels without explicit final approval from the task owner.',
-      ],
-      ko: [
-        '디자인·카피 작성 전 모든 제품 클레임, 컬러 코드, 라인명을 공식 카탈로그와 대조합니다.',
-        'Google Sheets/Drive 업데이트 전 라이브 데이터를 먼저 읽고 행 번호 대신 UUID/Request ID로 매칭합니다.',
-        '담당자의 최종 승인 없이 공식 채널에 자동 발행하지 않습니다.',
-      ],
-    },
-    slotNote: {
-      vi: 'Gợi ý bổ sung của team: SLA phản hồi theo từng role, lịch họp tuần, ma trận RACI & kênh báo lỗi khẩn.',
-      en: 'Ready to add: per-role response SLA, weekly standup cadence, RACI matrix & escalation channel.',
-      ko: '추가 예정 슬롯: 역할별 응답 SLA, 주간 미팅 일정, RACI 매트릭스 및 긴급 에스컬레이션 채널.',
-    },
-  },
-  {
-    id: 'planning',
-    num: '01',
-    title: {
-      vi: 'Lập Kế hoạch Shooting & Brief Yêu cầu',
-      en: 'Shooting Planning & Requirement Briefs',
-      ko: '촬영 기획 & 요구사항 브리프',
-    },
-    owner: 'PLANNER / CREATIVE',
-    summary: {
-      vi: 'Chốt concept, Session/Look UUID, kit sản phẩm và mood reference trên Brand Image Studio trước ngày bấm máy; ưu tiên reference châu Á phù hợp thị trường Việt Nam.',
-      en: 'Lock concept, Session/Look UUID, product kits and mood references inside Brand Image Studio before shoot day; prioritize Asian beauty references aligned with Vietnam.',
-      ko: '촬영일 전 Brand Image Studio에서 콘셉트, Session/Look UUID, 제품 키트 및 무드 레퍼런스를 확정합니다.',
-    },
-    linkedApps: [
-      { label: 'Brand Image Studio', url: 'https://marketingactsonevn-dot.github.io/bcpp-brand-day/' },
-      { label: 'BCPP · Workflow', url: 'https://marketingactsonevn-dot.github.io/BCPP-Knowledge/#flow' },
-    ],
-    checklist: {
-      vi: [
-        'Tạo & duyệt Look UUID, product kit và moodboard trực tiếp trên BCPP Brand Image Studio.',
-        'Xuất PDF Call Sheet rõ ràng cho ekip set/model/MUA trước buổi chụp.',
-        'Cập nhật trạng thái và liên kết Sheet sau khi plan được duyệt.',
-      ],
-      en: [
-        'Create and approve Look UUIDs, product kits and moodboards inside BCPP Brand Image Studio.',
-        'Export PDF Call Sheet for crew, model and MUA ahead of shoot day.',
-        'Sync approved plan metadata and links back to the tracking Sheet.',
-      ],
-      ko: [
-        'BCPP Brand Image Studio에서 Look UUID, 제품 키트, 무드보드를 생성·승인합니다.',
-        '촬영 전 스태프·모델·MUA용 PDF 콜시트를 내보냅니다.',
-        '승인된 플랜 메타데이터와 링크를 추적 시트에 동기화합니다.',
-      ],
-    },
-    slotNote: {
-      vi: 'Gợi ý bổ sung của team: deadline chốt plan trước ngày shoot (T-3 / T-5) và quy tắc đổi mẫu / đổi sản phẩm gấp.',
-      en: 'Ready to add: pre-shoot lock deadlines (T-3 / T-5) and last-minute sample/model change protocol.',
-      ko: '추가 예정 슬롯: 촬영 전 플랜 마감 기한(T-3 / T-5) 및 긴급 샘플/모델 변경 절차.',
-    },
-  },
-  {
-    id: 'shooting',
-    num: '02',
-    title: {
-      vi: 'Shooting, Quản lý RAW SOURCE & Cắt Clip',
-      en: 'Shooting, RAW SOURCE & Clip Cutting',
-      ko: '촬영, RAW SOURCE 관리 & 컷 편집',
-    },
-    owner: 'PRODUCTION / VIDEO',
-    summary: {
-      vi: 'Chuẩn hóa quy trình gom source sau buổi chụp: mỗi Look tương ứng một RAW SOURCE gốc, sau đó tách RAW SOURCE CUT sạch theo từng sản phẩm / mã shade tại `2.EDIT RESULT`.',
-      en: 'Standardize post-shoot ingestion: one canonical RAW SOURCE per Look, then split clean RAW SOURCE CUT clips per product / shade into `2.EDIT RESULT`.',
-      ko: '촬영 후 소스 정리 표준: 룩당 1개의 RAW SOURCE로 통합 후 제품·컬러별 RAW SOURCE CUT으로 분리해 `2.EDIT RESULT`에 기록합니다.',
-    },
-    linkedApps: [
-      { label: 'BCPP · 18 Skills', url: 'https://marketingactsonevn-dot.github.io/BCPP-Knowledge/#skills' },
-      { label: 'BCPP · Sheet Ref', url: 'https://marketingactsonevn-dot.github.io/BCPP-Knowledge/#ref' },
-    ],
-    checklist: {
-      vi: [
-        'Kiểm đủ footage/ảnh của từng Look theo Shoot List trước khi đóng set.',
-        'Gom mỗi Look thành 1 RAW SOURCE chuẩn; tách RAW SOURCE CUT đúng sản phẩm & mã màu.',
-        'Cập nhật đường dẫn Drive và trạng thái đúng cột trên `2.EDIT RESULT`.',
-      ],
-      en: [
-        'Verify all required footage and stills per Look against the Shoot List before wrap.',
-        'Consolidate each Look into one canonical RAW SOURCE, then cut per product & shade.',
-        'Record Drive links and statuses in the matching columns of `2.EDIT RESULT`.',
-      ],
-      ko: [
-        '철수 전 슛 리스트 기준으로 각 룩의 영상·사진 누락 여부를 확인합니다.',
-        '룩당 1개의 RAW SOURCE로 통합 후 제품·컬러별 RAW SOURCE CUT을 생성합니다.',
-        '`2.EDIT RESULT`의 정확한 컬럼에 Drive 링크와 상태를 기록합니다.',
-      ],
-    },
-    slotNote: {
-      vi: 'Gợi ý bổ sung của team: chuẩn bitrate/fps xuất clip, quy ước đặt tên file raw và thời hạn upload Drive sau buổi chụp.',
-      en: 'Ready to add: export bitrate/fps standard, raw file naming template and post-shoot upload deadline.',
-      ko: '추가 예정 슬롯: 내보내기 비트레이트/fps 기준, 원본 파일명 규칙 및 촬영 후 업로드 기한.',
-    },
-  },
-  {
-    id: 'design',
-    num: '03',
-    title: {
-      vi: 'Thiết kế KV, Retouch & Thumbnail',
-      en: 'KV Design, Retouch & Thumbnails',
-      ko: 'KV 디자인, 리터칭 & 썸네일',
-    },
-    owner: 'DESIGN / RETOUCH',
-    summary: {
-      vi: 'Mọi ấn phẩm hince & BBIA phải tuân thủ đúng hệ nhận diện riêng từng thương hiệu trên KV.ARCHIVE: đúng font, đúng mã HEX, đúng hệ lưới 8px và vùng an toàn IG/TikTok.',
-      en: 'Every hince & BBIA asset must strictly follow its isolated brand world in KV.ARCHIVE: approved typography, exact HEX palette, 8px grid and IG/TikTok safe zones.',
-      ko: '모든 hince·BBIA 제작물은 KV.ARCHIVE의 브랜드별 격리 가이드(공식 폰트, HEX 팔레트, 8px 그리드, 세이프존)를 엄격히 준수합니다.',
-    },
-    linkedApps: [
-      { label: 'KV · hince', url: 'https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/hince/' },
-      { label: 'KV · BBIA', url: 'https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/bbia/' },
-      { label: 'KV · 8px & Covers', url: 'https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/hince/formats/' },
-    ],
-    checklist: {
-      vi: [
-        'Mở đúng dossier dòng SP / BST trên KV.ARCHIVE trước khi dựng layout hoặc retouch.',
-        'Kiểm tra Safe Zone 9:16 / 4:5 / 1:1 và độ tương phản chữ trên cả nền sáng lẫn nền tối.',
-        'Không trộn chéo font, màu hoặc đồ họa giữa hince và BBIA.',
-      ],
-      en: [
-        'Open the exact product line / collection dossier in KV.ARCHIVE before laying out or retouching.',
-        'Verify 9:16 / 4:5 / 1:1 safe zones and text legibility on both light and dark backgrounds.',
-        'Never mix typography, color tokens or graphic motifs across hince and BBIA.',
-      ],
-      ko: [
-        '레이아웃·리터칭 전 KV.ARCHIVE에서 해당 라인/컬렉션 도시에를 반드시 확인합니다.',
-        '9:16 / 4:5 / 1:1 세이프존과 밝은/어두운 배경 대비를 점검합니다.',
-        'hince와 BBIA 간 폰트·컬러·그래픽 요소를 절대 혼용하지 않습니다.',
-      ],
-    },
-    slotNote: {
-      vi: 'Gợi ý bổ sung của team: quy chuẩn retouch da/màu son, kích thước export chuẩn theo sàn (Shopee/TikTok/IG) và vòng feedback.',
-      en: 'Ready to add: skin/shade retouching tolerances, marketplace export specs (Shopee/TikTok/IG) & review rounds.',
-      ko: '추가 예정 슬롯: 피부/발색 보정 기준, 플랫폼별 내보내기 규격 및 피드백 라운드 규칙.',
-    },
-  },
-  {
-    id: 'content',
-    num: '04',
-    title: {
-      vi: 'Content, Caption & Lên lịch Đăng bài',
-      en: 'Content, Captions & Publishing',
-      ko: '콘텐츠, 캡션 & 발행 스케줄',
-    },
-    owner: 'CONTENT / SOCIAL',
-    summary: {
-      vi: 'Viết tagline, tiêu đề thumbnail, hook và caption tại các cột R/S/T/U của `2.EDIT RESULT`, bám sát tone thương hiệu và đối soát link sau khi đăng.',
-      en: 'Author tagline, thumbnail title, hook and caption in columns R/S/T/U of `2.EDIT RESULT`, aligned to brand voice, then reconcile live post links after publishing.',
-      ko: '`2.EDIT RESULT`의 R/S/T/U 컬럼에 태그라인·썸네일 타이틀·훅·캡션을 브랜드 톤에 맞춰 작성하고 발행 후 링크를 대조합니다.',
-    },
-    linkedApps: [
-      { label: 'BCPP · Sheet Columns', url: 'https://marketingactsonevn-dot.github.io/BCPP-Knowledge/#ref' },
-      { label: 'KV · Brand Voice', url: 'https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/' },
-    ],
-    checklist: {
-      vi: [
-        'Điền đủ R (Tagline), S (Title Thumbnail), T (Hook), U (Caption) đúng tone sản phẩm.',
-        'Đối chiếu mã màu, tên sản phẩm, hashtag bắt buộc và chính tả tiếng Việt/Hàn/Anh.',
-        'Sau khi đăng hoặc lên lịch, ghi đủ ngày (O) và link bài đăng (X) để đối soát.',
-      ],
-      en: [
-        'Complete R (Tagline), S (Thumbnail Title), T (Hook) and U (Caption) matching brand tone.',
-        'Verify shade codes, product names, required hashtags and spelling across VI/EN/KR.',
-        'After posting or scheduling, record publish date (O) and live URL (X) for reconciliation.',
-      ],
-      ko: [
-        'R(태그라인), S(썸네일 타이틀), T(훅), U(캡션)을 브랜드 톤에 맞게 작성합니다.',
-        '컬러 코드, 제품명, 필수 해시태그 및 다국어 표기를 검수합니다.',
-        '발행/예약 후 게시일(O)과 라이브 링크(X)를 시트에 기록해 대조합니다.',
-      ],
-    },
-    slotNote: {
-      vi: 'Gợi ý bổ sung của team: khung giờ vàng đăng bài, danh sách từ cấm quảng cáo mỹ phẩm & quy trình duyệt nhãn hàng.',
-      en: 'Ready to add: golden posting windows, prohibited cosmetic ad terms & brand approval workflow.',
-      ko: '추가 예정 슬롯: 최적 발행 시간대, 화장품 광고 금지어 리스트 및 브랜드 검수 절차.',
-    },
-  },
-  {
-    id: 'qc',
-    num: '05',
-    title: {
-      vi: 'Cổng QC, Bàn giao & Lưu trữ',
-      en: 'QC Gate, Handover & Archiving',
-      ko: 'QC 게이트, 핸드오프 & 아카이빙',
-    },
-    owner: 'LEAD / QA',
-    summary: {
-      vi: 'Bước khóa chất lượng trước khi giao/publish: kiểm trực quan file cuối trên desktop + mobile, giữ file trung gian ở Execution và chỉ đưa thành phẩm phẳng vào Result.',
-      en: 'Final quality gate before delivery or publication: visual check of final assets on desktop + mobile, keep working files in Execution and place only clean deliverables in Result.',
-      ko: '납품·발행 전 최종 품질 게이트: 데스크톱/모바일 실물 검수 후 중간 파일은 Execution에, 최종본만 Result에 정리합니다.',
-    },
-    linkedApps: [
-      { label: 'Studio Hub', url: '/' },
-      { label: 'BCPP Knowledge', url: 'https://marketingactsonevn-dot.github.io/BCPP-Knowledge/' },
-    ],
-    checklist: {
-      vi: [
-        'Soi trực quan file đầu ra cuối cùng (ảnh/video/PDF/HTML), không chỉ dựa vào báo cáo kỹ thuật.',
-        'File trung gian nằm trong `Execution/`; chỉ bản cuối, phẳng đưa vào `Result/`.',
-        'Đọc lại dữ liệu công khai / Google Sheet sau khi bàn giao để xác nhận khớp 100%.',
-      ],
-      en: [
-        'Visually inspect every final deliverable (image/video/PDF/HTML); never rely on logs alone.',
-        'Keep working artifacts inside `Execution/`; put only clean, flat finals inside `Result/`.',
-        'Read back public links and Google Sheet cells after handover to confirm 100% parity.',
-      ],
-      ko: [
-        '로그만 믿지 않고 최종 결과물(이미지/영상/PDF/HTML)을 직접 시각 검수합니다.',
-        '중간 산출물은 `Execution/`에 두고 최종본만 `Result/`에 정리합니다.',
-        '핸드오프 후 공개 링크 및 Google Sheet 반영 상태를 다시 읽어 100% 일치 여부를 확인합니다.',
-      ],
-    },
-    slotNote: {
-      vi: 'Gợi ý bổ sung của team: quy tắc lưu trữ dài hạn theo tháng/chiến dịch và tiêu chí chấm lỗi QC nội bộ.',
-      en: 'Ready to add: monthly/campaign archive retention rules and internal QC defect severity rubric.',
-      ko: '추가 예정 슬롯: 월별/캠페인별 장기 보관 기준 및 내부 QC 오류 등급표.',
-    },
-  },
+  sop('team', 'TM', 'MANAGER', 'Team & vai trò', 'Team & roles', '팀 & 역할',
+    'Sơ đồ tổ chức, nhiệm vụ và phạm vi việc của 6 thành viên.', 'Org chart, mission and scope of the 6 members.', '6명 팀원의 조직도, 역할, 업무 범위.'),
+  sop('nguyen-tac', '00', 'MANAGER', 'Nguyên tắc chung & nhận việc', 'Core rules & task intake', '공통 원칙 & 업무 접수',
+    'Một việc đi qua team thế nào: nhận brief, đặt tên, nguồn sự thật, cổng duyệt.', 'How a task moves through the team: brief, naming, source of truth, approval gates.', '브리프 접수, 네이밍, 단일 소스, 승인 게이트.'),
+  sop('thiet-ke', '01', 'VISUAL DESIGNER', 'Task thiết kế', 'Design tasks', '디자인 업무',
+    'KV, SNS, banner, detail page, thumbnail — brief, draft, feedback, bàn giao.', 'KV, SNS, banners, detail pages, thumbnails — brief to handoff.', 'KV, SNS, 배너, 상세페이지, 썸네일 — 브리프부터 전달까지.'),
+  sop('su-kien-offline', '02', 'MARKETING EXEC', 'Tổ chức sự kiện Offline', 'Offline events', '오프라인 이벤트',
+    'Pop-up store, flea market, event nhỏ — quy mô, timeline, phân vai, edit trong ngày.', 'Pop-up stores, flea markets, small events — scale, timeline, roles, same-day edit.', '팝업스토어, 플리마켓, 소규모 이벤트 — 규모, 일정, 역할.'),
+  sop('gwp', '03', 'MARKETING EXEC', 'Sản xuất GWP', 'GWP production', 'GWP 제작',
+    'Quà tặng kèm: phương án, sample, vendor, hàng loạt, nghiệm thu.', 'Gift with purchase: concept, sample, vendor, mass run, acceptance.', '사은품: 기획, 샘플, 업체, 양산, 검수.'),
+  sop('an-pham', '04', 'GRAPHIC DESIGNER', 'Sản xuất marketing material', 'Marketing material', '마케팅 인쇄물',
+    'Hộp quà, card, wobbler, banner, standee — file in, proof, thi công.', 'Gift boxes, cards, wobblers, banners, standees — print files, proof, install.', '기프트박스, 카드, 워블러, 배너 — 인쇄 파일, 교정, 설치.'),
+  sop('tuyen-model-mua', '05', 'MANAGER', 'Tuyển Model & Makeup Artist', 'Model & MUA casting', '모델 & 메이크업 아티스트 섭외',
+    'Casting, tiêu chí chọn, booking, hợp đồng, nghiệm thu.', 'Casting, selection criteria, booking, contract, sign-off.', '캐스팅, 선정 기준, 예약, 계약, 검수.'),
+  sop('planning-thang', '06', 'MANAGER', 'Planning shooting hằng tháng', 'Monthly shoot planning', '월간 촬영 기획',
+    'Product target → plan trên Brand Image Studio → duyệt → lịch quay.', 'Product target → plan in Brand Image Studio → approval → shoot calendar.', '제품 타깃 → 기획 → 승인 → 촬영 일정.'),
+  sop('san-xuat', '07', 'MANAGER', 'Quy tắc trong sản xuất', 'On-set rules', '촬영 현장 규칙',
+    'Ngày quay: set, shoot list, kiểm 3 lớp, backup.', 'Shoot day: set, shoot list, 3-step checks, backup.', '촬영일: 세트, 샷 리스트, 3단계 체크, 백업.'),
+  sop('hau-ky', '08', 'EDITOR', 'Post-production', 'Post-production', '후반 작업',
+    'RAW → cut → edit → QC → FINAL DELIVERY → đăng.', 'RAW → cut → edit → QC → FINAL DELIVERY → publish.', 'RAW → 컷 → 편집 → QC → 최종 전달 → 게시.'),
+  sop('to-chuc', '09', 'MANAGER', 'Công ty & Production Team', 'Company & Production Team', '회사 & Production Team',
+    'Production Team là in-house creative agency, phục vụ mọi team của công ty.', 'Production Team is the in-house creative agency serving every team in the company.', 'Production Team은 회사 모든 팀을 지원하는 인하우스 크리에이티브 에이전시다.'),
+  sop('gui-viec', '10', 'MANAGER', 'Gửi việc cho Production Team', 'Sending Work to the Production Team', 'Production Team 업무 요청',
+    'Một dòng REQUIREMENT + báo Teams; team phản hồi trong 2 ngày, giao bằng link Drive.', 'One REQUIREMENT row + a Teams ping; the team replies within 2 days and delivers via Drive link.', 'REQUIREMENT 한 행 + Teams 알림; 팀은 2일 내 회신하고 Drive 링크로 전달한다.'),
+  sop('muc-tieu-2027', '11', 'MANAGER', 'Mục tiêu & KPI 2027', '2027 Goals & KPIs', '2027 목표 & KPI',
+    'Từ khoảng 140 lên 200+ video / tháng; đúng hạn ≥ 90%, NEED FIX ≤ 15%.', 'From about 140 to 200+ videos / month; on time ≥ 90%, NEED FIX ≤ 15%.', '월 약 140편에서 200편+로; 기한 준수 ≥ 90%, NEED FIX ≤ 15%.'),
+  sop('quyen-han', '12', 'MANAGER', 'Lead & phân quyền', 'Leads & Decision Rights', '리드 & 권한',
+    'Từ 01/2027 Lead duyệt vòng 1, Manager duyệt cuối. Ai đề xuất, ai quyết.', 'From 01/2027 Leads give round-1 approval, Manager gives final approval. Who proposes, who decides.', '01/2027부터 Lead가 1차 승인, Manager가 최종 승인한다. 누가 제안하고 누가 결정하는지 정리.'),
+  sop('lo-trinh', '13', 'MANAGER', 'Lộ trình phát triển & đánh giá', 'Career Path & Reviews', '성장 경로 & 평가',
+    'Đánh giá 6 tháng một lần; hai bậc Junior → Lead, tiêu chí lên Lead rõ theo từng vai trò.', 'Reviews every 6 months; two levels, Junior → Lead, with clear per-role criteria for moving up to Lead.', '6개월마다 평가; Junior → Lead 두 단계이며, Lead 승급 기준은 역할별로 명확하다.'),
+  sop('nhan-su', '14', 'MANAGER', 'Người mới & bàn giao', 'New Hires & Handover', '신규 입사 & 인수인계',
+    'Người mới: thử việc 2 tháng, có người kèm. Người nghỉ: bàn giao đủ, đổi mật khẩu ngày cuối.', 'New hires: 2-month probation with a mentor. Leavers: full handover, passwords changed on the last day.', '신규 입사자: 2개월 수습, 전담 코칭. 퇴사자: 인수인계 완비, 마지막 날 비밀번호 변경.'),
+  sop('quy-tac-file', '15', 'MANAGER', 'Quy tắc file & lưu trữ', 'File & Storage Rules', '파일 & 보관 규칙',
+    'Hai cây Drive (production, design), tên file theo ID trên Sheet, chỉ giữ bản cuối.', 'Two Drive trees (production, design), files named by their Sheet ID, final version only.', 'Drive 트리 두 개(제작, 디자인), Sheet ID 기준 파일명, 최종본만 보관.'),
+  sop('ngan-sach', '16', 'MANAGER', 'Ngân sách & kế hoạch B', 'Budget & Plan B', '예산 & 플랜 B',
+    'Mọi khoản qua Manager và GM; CEO duyệt thêm sự kiện lớn và GWP.', 'Every spend goes through Manager and GM; CEO also approves large events and GWP.', '모든 지출은 Manager와 GM을 거치며, 대형 행사와 GWP는 CEO가 추가 승인한다.'),
+  sop('dau-viec', 'DV', 'MANAGER', 'Đầu việc', 'Task types', '업무 유형',
+    'Đầu việc Design + Production: ai gửi, ai làm, bàn giao gì, quy trình, hạn.', 'Design + Production task types: who sends, who does it, what is delivered, flow, deadline.', '디자인 + 프로덕션 업무 유형: 요청자, 담당자, 전달물, 프로세스, 기한.'),
 ];

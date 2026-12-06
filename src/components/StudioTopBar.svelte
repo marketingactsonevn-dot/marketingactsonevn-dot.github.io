@@ -74,7 +74,7 @@
         title: `${s.num} · ${s.title[hub.lang]}`,
         sub: s.summary[hub.lang],
         badge: s.owner,
-        url: `/sop/#${s.id}`,
+        url: `/sop/${s.id}/`,
         hay: `${s.num} ${s.title.vi} ${s.title.en} ${s.owner} ${s.summary[hub.lang]}`.toLowerCase(),
       });
     }

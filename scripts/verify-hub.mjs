@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Verification Suite for ActsOne Studio Hub (/ & /sop/)
+ * Verification Suite for ActsOne Studio Hub (/) — Team SOP now lives in apps/team-sop
  * Checks zero-JS static endpoints, 56/28px STUDIO.DS shell geometry, 5-app switcher,
- * Daylight/Midnight & VI/EN/KR storage sync, SOP hashchange & checklist persistence,
+ * Daylight/Midnight & VI/EN/KR storage sync,
  * and 0px overflow across 1440 / 1200 / 1080 / 720 / 375px.
  */
 import { spawn } from 'node:child_process';
@@ -43,7 +43,7 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(PORT, '127.0.0.1', r));
 
 console.log('=== 1. ZERO-JS STATIC ENDPOINTS ===');
-for (const ep of ['/', '/sop/', '/studio-registry.json', '/llms.txt']) {
+for (const ep of ['/', '/studio-registry.json', '/llms.txt']) {
   const r = await fetch(`${BASE}${ep}`);
   const txt = await r.text();
   check(r.ok && txt.length > 100, `HTTP ${r.status} ${ep} (${txt.length} B)`);
@@ -136,26 +136,10 @@ await new Promise(r => setTimeout(r, 150));
 const synced = await ev(`({ theme: localStorage.getItem('actsone_studio_theme'), lang: localStorage.getItem('actsone_studio_lang'), htmlLang: document.documentElement.lang })`);
 check(synced.theme === 'dark' && synced.lang === 'en' && synced.htmlLang === 'en', `Shared storage sync works (theme=${synced.theme}, lang=${synced.lang})`);
 
-// SOP hashchange + checklist persistence + reset
-await goto('/sop/#qc', 350);
-const sopHash = await ev(`document.querySelector('.ds-sb-item.is-active')?.getAttribute('href')`);
-check(sopHash === '#qc', `SOP activates hash chapter on load (${sopHash})`);
-await ev(`location.hash = '#design'`);
-await new Promise(r => setTimeout(r, 120));
-const sopHash2 = await ev(`document.querySelector('.ds-sb-item.is-active')?.getAttribute('href')`);
-check(sopHash2 === '#design', `SOP updates active chapter on hashchange (${sopHash2})`);
-
-await ev(`document.querySelector('.sop-check-row input[type="checkbox"]').click()`);
-await goto('/sop/', 300);
-const kept = await ev(`document.querySelector('.sop-check-row input[type="checkbox"]').checked === true`);
-await ev(`document.querySelector('.sop-sb-foot button').click()`);
-const cleared = await ev(`document.querySelector('.sop-check-row input[type="checkbox"]').checked === false`);
-check(kept && cleared, `SOP checklist persists across reload and resets cleanly`);
-
 // Responsive breakpoints
 for (const [w, mob] of [[1440, false], [1200, false], [1080, false], [720, false], [375, true]]) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: mob });
-  for (const r of ['/', '/sop/']) {
+  for (const r of ['/']) {
     await goto(r, 220);
     const ov = await ev(`Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)`);
     check(ov === 0, `Overflow ${w}px on ${r}: ${ov}px`);
