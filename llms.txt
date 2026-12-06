@@ -13,7 +13,7 @@
   - Root LLMs Index: https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/llms.txt
 - [BCPP Knowledge](https://marketingactsonevn-dot.github.io/BCPP-Knowledge/): Beauty Content Partnership Program operational handbook & 18 Agent Skills.
 - [BCPP Brand Image Studio](https://marketingactsonevn-dot.github.io/bcpp-brand-day/): Light Table creative studio, Fitting Room, Shooting Planner, PDF & Sheets sync.
-- [Team SOP](https://marketingactsonevn-dot.github.io/sop/): Standard operating procedures & task checklists workspace.
+- [Team SOP](https://marketingactsonevn-dot.github.io/sop/): Team operating handbook (17 chapters, task types, roles, checklists; VI/EN/KR). Separate app at /sop/.
 
 ## Machine-Readable Registry
 
