@@ -1090,3 +1090,14 @@
   .ds-cmd-trigger { justify-content: center; width: var(--ds-ctl-h); padding: 0; }
   .ds-app-btn { padding: 0 7px; font-size: 10.5px; }
 }
+
+/* Phone bar = the BCPP Knowledge bar: ☰ · app switcher (never moved out of the bar) · >_ · theme · language.
+   Brand marks and the language globe carry .ds-hide-xs. */
+@media (max-width: 480px) {
+  .ds-topbar { gap: 4px; padding: 0 6px; }
+  .ds-tb-left, .ds-tb-right { gap: 4px; }
+  .ds-hide-xs { display: none !important; }
+  .ds-app-switch { padding: 2px; gap: 1px; }
+  .ds-app-btn { padding: 0 5px; font-size: 10px; height: 26px; }
+  .ds-icon-btn, .ds-cmd-trigger { width: 30px; height: 30px; }
+}

@@ -1,22 +1,15 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { STUDIO_MODULES } from '../lib/hubData';
+  import { SOP_SECTIONS, STUDIO_MODULES } from '../lib/hubData';
   import { hub, LANG_SHORT } from '../lib/studio.svelte';
-  import { getStudioApps, type StudioAppEntry } from '../vendor/studio-ds/shell.js';
   import StudioStatusBar from './StudioStatusBar.svelte';
   import StudioTopBar from './StudioTopBar.svelte';
 
-  let clientReady = $state(false);
   let liveQ = $state('');
+  let menuOpen = $state(false);
 
   onMount(() => {
     hub.init();
-    clientReady = true;
-  });
-
-  const suiteApps = $derived.by((): StudioAppEntry[] => {
-    void clientReady;
-    return getStudioApps({ activeId: 'hub', homeUrl: '/', hubUrl: '/' });
   });
 
   const filteredModules = $derived.by(() => {
@@ -62,24 +55,27 @@
   );
 </script>
 
-<StudioTopBar activeApp="hub" termPath="~/studio/hub" />
+<StudioTopBar activeApp="hub" termPath="~/studio/hub" onToggleMenu={() => { menuOpen = !menuOpen; }} />
 
-<!-- Mobile 5-app strip (<= 720px) -->
-<div class="hub-mobile-suite">
-  <nav class="ds-app-switch" aria-label="Switch studio application">
-    {#each suiteApps as app (app.id)}
-      <a
-        class="ds-app-btn"
-        class:is-active={app.id === 'hub'}
-        href={app.url}
-        data-app-id={app.id}
-        aria-current={app.id === 'hub' ? 'page' : undefined}
-      >
-        {app.label}
-      </a>
+<!-- Phone/tablet drawer (≤1080px), opened by ☰ like every suite app; the hub has no sidebar on desktop. -->
+<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
+<div class="ds-sb-backdrop hub-drawer" class:is-open={menuOpen} onclick={() => { menuOpen = false; }}></div>
+<aside class="ds-sidebar hub-drawer" class:is-open={menuOpen} aria-label="Studio Hub">
+  <div class="ds-sb-head">
+    <span>TREE // <strong>STUDIO HUB</strong></span>
+    <span>[{STUDIO_MODULES.length + SOP_SECTIONS.length}]</span>
+  </div>
+  <nav class="ds-sb-scroll">
+    <div class="ds-sb-sec">00 // APPS</div>
+    {#each STUDIO_MODULES as m (m.id)}
+      <a class="ds-sb-item" href={m.url}><span class="ds-sb-name">{m.title}</span><span class="ds-sb-meta">{m.keyNum}</span></a>
+    {/each}
+    <div class="ds-sb-sec">01 // TEAM SOP</div>
+    {#each SOP_SECTIONS as sec (sec.id)}
+      <a class="ds-sb-item" href={`/sop/${sec.id}/`}><span class="ds-sb-name">{sec.title[hub.lang]}</span><span class="ds-sb-meta">{sec.num}</span></a>
     {/each}
   </nav>
-</div>
+</aside>
 
 <main class="hub-page">
   <!-- Asymmetric Studio Hub Masthead -->
