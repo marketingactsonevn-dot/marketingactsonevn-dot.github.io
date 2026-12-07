@@ -231,7 +231,7 @@
           <span class="hub-ep-path">/KV-Guideline-Hub/brands.json</span>
           <span class="hub-ep-desc">hince &amp; BBIA isolated brand guideline registry</span>
         </a>
-        <a class="hub-ep" href="https://marketingactsonevn-dot.github.io/bcpp-brand-day/developer/" target="_blank" rel="noopener">
+        <a class="hub-ep" href="https://marketingactsonevn-dot.github.io/bcpp-brand-day/developer/">
           <span class="hub-ep-path">/bcpp-brand-day/developer/</span>
           <span class="hub-ep-desc">BCPP Brand Image Studio developer &amp; MCP server kit</span>
         </a>
