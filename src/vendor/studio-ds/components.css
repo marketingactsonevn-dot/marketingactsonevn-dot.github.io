@@ -959,6 +959,62 @@
   background: var(--ds-paper);
 }
 
+/* Language menu (top bar, right end): 🌐 VI ▾ → [VI] Tiếng Việt ✓ / [EN] English / [KR] 한국어. Same in every app. */
+.ds-lang-wrap { position: relative; flex-shrink: 0; }
+.ds-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: var(--ds-ctl-h);
+  padding: 0 10px;
+  background: var(--ds-paper-soft);
+  border: 1px solid var(--ds-rule-strong);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ds-lang-btn:hover,
+.ds-lang-btn[aria-expanded="true"] {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-deep);
+}
+.ds-lang-caret { transition: transform var(--ds-dur-fast) var(--ds-ease); }
+.ds-lang-btn[aria-expanded="true"] .ds-lang-caret { transform: rotate(180deg); }
+.ds-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 170px;
+  background: var(--ds-paper);
+  border: 1px solid var(--ds-rule-strong);
+  border-radius: var(--ds-radius-sm);
+  box-shadow: var(--ds-shadow-pop);
+  padding: 5px;
+  z-index: var(--ds-z-popover);
+}
+.ds-lang-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  border-radius: var(--ds-radius-xs);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ds-ink-2);
+  text-align: left;
+}
+.ds-lang-opt:hover { background: var(--ds-paper-tint); color: var(--ds-ink); }
+.ds-lang-opt.is-active { background: var(--ds-accent-soft); color: var(--ds-accent-deep); font-weight: 600; }
+.ds-lang-code { font-family: var(--ds-font-mono); font-size: 11px; font-weight: 700; width: 26px; color: var(--ds-accent-deep); }
+.ds-lang-check { margin-left: auto; color: var(--ds-accent); font-weight: 700; }
+
 /* ==========================================================================
    8. PERSISTENT BOTTOM HARDWARE STATUS RAIL + TOAST + MODAL
    ========================================================================== */
@@ -998,6 +1054,7 @@
   background: var(--ds-accent);
   color: var(--ds-accent-on);
   font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .ds-sb-dim {
@@ -1026,6 +1083,17 @@
   border-color: var(--ds-accent);
   color: var(--ds-accent-on);
 }
+
+/* Status bar contract: one line at every width. The left group (mode · path · context · version) shrinks with an
+   ellipsis, the path last (shrink 4 vs 1); hints (.ds-sb-m) and buttons never shrink. Hide order, same steps as the top bar:
+   hints + key-only buttons .ds-hide-lg ≤1260, version .ds-hide-md ≤1080, context + language .ds-hide-sm ≤720. */
+.ds-statusbar { white-space: nowrap; }
+.ds-sb-l { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.ds-sb-m,
+.ds-sb-r { flex: none; }
+.ds-sb-l > * { flex: 0 4 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ds-sb-l > .ds-sb-mode { flex: none; }
+.ds-sb-path { flex-shrink: 1; color: var(--ds-rail-fg); font-weight: 600; } /* shrink factors sum ≥ 1, or flex leaves overflow */
 
 .ds-toast {
   position: fixed;
@@ -1070,7 +1138,12 @@
 /* ==========================================================================
    9. RESPONSIVE FLOOR (1080px TABLET & 375px MOBILE — ZERO OVERFLOW)
    ========================================================================== */
+@media (max-width: 1260px) {
+  .ds-hide-lg { display: none !important; }
+}
+
 @media (max-width: 1080px) {
+  .ds-hide-md { display: none !important; }
   .ds-menu-btn { display: inline-flex; }
   .ds-path { display: none; }
   .ds-sidebar { transform: translateX(-100%); transition: transform var(--ds-dur-med) var(--ds-ease); }
@@ -1100,4 +1173,5 @@
   .ds-app-switch { padding: 2px; gap: 1px; }
   .ds-app-btn { padding: 0 5px; font-size: 10px; height: 26px; }
   .ds-icon-btn, .ds-cmd-trigger { width: 30px; height: 30px; }
+  .ds-lang-btn { height: 30px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
 }

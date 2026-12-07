@@ -413,11 +413,7 @@
 .hub-ep-desc { font-size: 12.2px; color: var(--ds-ink-2); }
 
 /* Responsive */
-@media (max-width: 1260px) {
-  .hub-topbar .ds-path { display: none; }
-}
 @media (max-width: 1080px) {
-  .ds-hide-md { display: none !important; }
   .hub-hero-grid, .hub-grid { grid-template-columns: minmax(0, 1fr); }
   .hub-hero-left { border-right: none; border-bottom: 1px solid var(--ds-rule); }
 }
