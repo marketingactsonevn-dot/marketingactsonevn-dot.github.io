@@ -18,6 +18,7 @@ export const DEFAULT_APPS = [
   { id: 'bcpp-handbook', label: 'bcpp', name: 'BCPP Knowledge', skin: 'bcpp', url: 'https://marketingactsonevn-dot.github.io/BCPP-Knowledge/', status: 'live' },
   { id: 'bcpp-studio', label: 'studio', name: 'Brand Image Studio', skin: 'bcpp', url: 'https://marketingactsonevn-dot.github.io/bcpp-brand-day/', status: 'live' },
   { id: 'sop', label: 'sop', name: 'Team SOP', skin: 'neutral', url: 'https://marketingactsonevn-dot.github.io/sop/', status: 'live' },
+  { id: '3d', label: '3d', name: '3D Library', skin: 'neutral', url: 'https://marketingactsonevn-dot.github.io/3d-library/', status: 'live' },
 ];
 
 /**

@@ -125,7 +125,7 @@ const shell = await ev(`(() => {
   return { tbH: Math.round(tb.getBoundingClientRect().height), sbH: Math.round(sb.getBoundingClientRect().height), apps, cards, skin: document.documentElement.dataset.skin };
 })()`);
 check(shell.tbH === 56 && shell.sbH === 28 && shell.skin === 'neutral', `Shell geometry & neutral skin exact (${shell.tbH}/${shell.sbH}px, skin=${shell.skin})`);
-check(shell.apps.join('|') === '~/|kv|bcpp|studio|sop' && shell.cards === 4, `5-app switcher & 4 module cards rendered`);
+check(shell.apps.join('|') === '~/|kv|bcpp|studio|sop|3d' && shell.cards === 5, `6-app switcher & 5 module cards rendered`);
 
 // Theme + lang sync writes canonical STUDIO.DS keys
 await ev(`document.getElementById('theme-toggle').click()`);

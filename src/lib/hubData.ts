@@ -1,10 +1,10 @@
 import type { StudioLang } from './studio.svelte';
 
 export interface AppModuleCard {
-  id: 'kv' | 'bcpp-handbook' | 'bcpp-studio' | 'sop';
-  keyNum: '1' | '2' | '3' | '4';
+  id: 'kv' | 'bcpp-handbook' | 'bcpp-studio' | 'sop' | '3d';
+  keyNum: '1' | '2' | '3' | '4' | '5';
   code: string;
-  accentStyle: 'kv' | 'bcpp' | 'studio' | 'sop';
+  accentStyle: 'kv' | 'bcpp' | 'studio' | 'sop' | '3d';
   title: string;
   url: string;
   status: Record<StudioLang, string>;
@@ -104,6 +104,28 @@ export const STUDIO_MODULES: AppModuleCard[] = [
       { label: '/hau-ky', url: '/sop/hau-ky/' },
     ],
     keywords: ['sop', 'quy tac', 'team', 'checklist', 'qc', 'rule', 'van hanh', 'pop-up', 'gwp', 'model', 'planning', 'hau ky', 'dau viec', 'gui viec', 'kpi', 'lead', 'ngan sach'],
+  },
+  {
+    id: '3d',
+    keyNum: '5',
+    code: '~/3d/library',
+    accentStyle: '3d',
+    title: '3D.LIBRARY',
+    url: 'https://marketingactsonevn-dot.github.io/3d-library/',
+    status: { vi: 'CHUẨN v1.0 · 40 DÒNG', en: 'STANDARD v1.0 · 40 LINES', ko: '표준 v1.0 · 40개 라인' },
+    tag: '3D Assets',
+    summary: {
+      vi: 'Thư viện 3D sản phẩm BBIA và hince đúng tỉ lệ thật: xoay thử và mở nắp trên web, ảnh render chất liệu thật cho từng shade, tải .blend theo dòng và GLB theo shade, hướng dẫn Blender và skill cho agent làm ảnh, video 3D high-end.',
+      en: 'Real-scale BBIA and hince product 3D library: rotate and open caps in the browser, a studio render of every shade, download .blend per line and GLB per shade, Blender guide and an agent skill for high-end 3D stills and motion.',
+      ko: '실제 크기의 BBIA·hince 제품 3D 라이브러리: 웹에서 회전·캡 열기, 셰이드별 실재질 렌더 이미지, 라인별 .blend 및 셰이드별 GLB 다운로드, Blender 가이드와 고급 3D 스틸·모션용 에이전트 스킬.',
+    },
+    specs: ['40 Lines', '364 Shades', '.blend · GLB', 'Agent skill'],
+    quickLinks: [
+      { label: '/guide', url: 'https://marketingactsonevn-dot.github.io/3d-library/guide/' },
+      { label: '/skill', url: 'https://marketingactsonevn-dot.github.io/3d-library/skill/' },
+      { label: '/catalog.json', url: 'https://marketingactsonevn-dot.github.io/3d-library/library/catalog.json' },
+    ],
+    keywords: ['3d', 'blender', 'glb', 'asset', 'model', 'packshot', 'motion', 'render', 'shade', 'san pham', 'mo hinh', 'thu vien'],
   },
 ];
 

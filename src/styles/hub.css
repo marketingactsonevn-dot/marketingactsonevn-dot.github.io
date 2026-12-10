@@ -331,6 +331,8 @@
 .hub-card[data-accent="bcpp"] { border-top: 4px solid #135D83; }
 .hub-card[data-accent="studio"] { border-top: 4px solid #63C7FA; }
 .hub-card[data-accent="sop"] { border-top: 4px solid var(--ds-accent); }
+.hub-card[data-accent="3d"] { border-top: 4px solid var(--ds-ink); }
+.hub-grid > .hub-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .hub-card-rail {
   display: flex;
