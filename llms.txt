@@ -1,4 +1,4 @@
-# ActsOne Studio Hub — Unified Creative & Production Suite
+# Actsone Production Hub — Production team standard hub
 
 > Federated actsone.production v1.0 workspace hosted on https://marketingactsonevn-dot.github.io/
 > Shared localStorage state across all connected apps:
@@ -7,11 +7,11 @@
 
 ## Connected Applications
 
-- [Studio Hub Launcher](https://marketingactsonevn-dot.github.io/): Central portal, quick-jump command palette and AI Agent root router.
+- [Production Hub](https://marketingactsonevn-dot.github.io/): Production team standard hub for work and creation: central portal, quick-jump command palette and AI agent root router.
 - [KV.ARCHIVE](https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/): Multi-brand KV & Design Guideline console (`hince` & `BBIA`, 103 dossiers, 8px grids, 4 cover types, visual-first SNS giveaways).
   - Brand Registry JSON: https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/brands.json
   - Root LLMs Index: https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/llms.txt
-- [BCPP Knowledge](https://marketingactsonevn-dot.github.io/BCPP-Knowledge/): Beauty Content Partnership Program operational handbook & 18 Agent Skills.
+- [Actsone Production Handbook](https://marketingactsonevn-dot.github.io/actsone-production-handbook/): Production team operating handbook (Production unit's BCPP program + Design unit) & 18 agent skills.
 - [BCPP Brand Image Studio](https://marketingactsonevn-dot.github.io/bcpp-brand-day/): Light Table creative studio, Fitting Room, Shooting Planner, PDF & Sheets sync.
 - [Team SOP](https://marketingactsonevn-dot.github.io/sop/): Team operating handbook (17 chapters, task types, roles, checklists; VI/EN/KR). Separate app at /sop/.
 - [3D.LIBRARY](https://marketingactsonevn-dot.github.io/3d-library/): BBIA & hince product 3D library (40 lines, 364 shades): studio render per shade, interactive viewer, .blend per line, GLB per shade, Blender guide, agent skill `bcpp-3d-asset-production`.
