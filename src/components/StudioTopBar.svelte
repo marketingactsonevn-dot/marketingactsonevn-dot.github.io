@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { SOP_SECTIONS, STUDIO_MODULES } from '../lib/hubData';
   import { hub, LANG_SHORT, type StudioLang } from '../lib/studio.svelte';
-  import { getStudioApps, type StudioAppEntry } from '../vendor/studio-ds/shell.js';
+  import { getStudioApps, onStudioApps, type StudioAppEntry } from '../vendor/studio-ds/shell.js';
 
   interface Props {
     activeApp: 'hub' | 'sop';
@@ -13,6 +13,7 @@
   let { activeApp, termPath, onToggleMenu }: Props = $props();
 
   let clientReady = $state(false);
+  let appsRev = $state(0); // bumps when the Hub registry (live app list) arrives
   let langOpen = $state(false);
   let cmdOpen = $state(false);
   let cmdQuery = $state('');
@@ -22,10 +23,12 @@
 
   onMount(() => {
     clientReady = true;
+    return onStudioApps(() => appsRev++);
   });
 
   const suiteApps = $derived.by((): StudioAppEntry[] => {
     void clientReady;
+    void appsRev;
     return getStudioApps({
       activeId: activeApp,
       homeUrl: activeApp === 'sop' ? '/sop/' : '/',

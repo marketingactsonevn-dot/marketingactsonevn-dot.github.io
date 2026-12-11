@@ -217,7 +217,7 @@
       <div class="hub-ep-grid">
         <a class="hub-ep" href="/studio-registry.json" target="_blank" rel="noopener">
           <span class="hub-ep-path">/studio-registry.json</span>
-          <span class="hub-ep-desc">Master suite registry JSON listing all 4 apps &amp; shell contract</span>
+          <span class="hub-ep-desc">Live suite registry: every app reads its switcher list from here</span>
         </a>
         <a class="hub-ep" href="/llms.txt" target="_blank" rel="noopener">
           <span class="hub-ep-path">/llms.txt</span>
