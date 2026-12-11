@@ -25,29 +25,29 @@
   const copy = $derived(
     hub.lang === 'en'
       ? {
-          kicker: 'ACTSONE STUDIO // UNIFIED CREATIVE & PRODUCTION SUITE',
-          title: 'Studio Command Hub',
-          lead: 'One unified gateway connecting brand KV guidelines, BCPP production handbook, Brand Image Studio and Team SOP. Theme (Daylight ↔ Midnight) and language sync automatically across every app on this origin.',
-          promptPh: 'filter module or type hince, bcpp, studio, sop…',
+          kicker: 'ACTSONE // PRODUCTION TEAM · PRODUCTION & DESIGN',
+          title: 'Production Hub',
+          lead: 'Where the Production team starts every job, from production to creative work. The team handbook and agent skills, brand KV guidelines, Brand Image Studio, Team SOP and the 3D library all open from here. Theme (Daylight ↔ Midnight) and language sync automatically across every app on this origin.',
+          promptPh: 'filter apps: hince, handbook, studio, sop, 3d…',
           openBtn: 'open app',
           aiKicker: 'AI AGENT ROOT ROUTER // ZERO-JS MACHINE ENDPOINTS',
           aiDesc: 'AI agents read /studio-registry.json or /llms.txt at the root origin to discover every connected workspace and its isolated data schema.',
         }
       : hub.lang === 'ko'
         ? {
-            kicker: 'ACTSONE STUDIO // 통합 크리에이티브 & 프로덕션 스위트',
-            title: 'Studio Command Hub',
-            lead: '브랜드 KV 가이드라인, BCPP 운영 매뉴얼, Brand Image Studio 및 팀 SOP를 하나로 연결하는 중앙 허브입니다. 테마(Daylight ↔ Midnight)와 언어가 모든 앱에 자동 동기화됩니다.',
-            promptPh: '모듈 검색: hince, bcpp, studio, sop…',
+            kicker: 'ACTSONE // PRODUCTION 팀 · PRODUCTION & DESIGN',
+            title: 'Production Hub',
+            lead: 'Production 팀이 제작부터 크리에이티브까지 모든 일을 시작하는 곳입니다. 팀 핸드북과 에이전트 스킬, 브랜드 KV 가이드라인, Brand Image Studio, 팀 SOP, 3D 라이브러리를 모두 여기서 엽니다. 테마(Daylight ↔ Midnight)와 언어가 모든 앱에 자동 동기화됩니다.',
+            promptPh: '앱 검색: hince, handbook, studio, sop, 3d…',
             openBtn: '앱 열기',
             aiKicker: 'AI 에이전트 루트 라우터 // ZERO-JS 머신 엔드포인트',
             aiDesc: 'AI 에이전트는 루트의 /studio-registry.json 또는 /llms.txt를 읽어 연결된 모든 워크스페이스로 정확히 라우팅합니다.',
           }
         : {
-            kicker: 'ACTSONE STUDIO // CỔNG ĐIỀU HÀNH SẢN XUẤT & SÁNG TẠO HỢP NHẤT',
-            title: 'Studio Command Hub',
-            lead: 'Một cổng trung tâm kết nối toàn bộ sổ tay KV & nhận diện thương hiệu, Sổ tay vận hành BCPP, BCPP Brand Image Studio và Quy tắc vận hành Team SOP. Chế độ sáng/tối và ngôn ngữ đồng bộ liền mạch trên tất cả các app.',
-            promptPh: 'lọc nhanh: hince, bbia, bcpp, studio, sop…',
+            kicker: 'ACTSONE // PRODUCTION TEAM · PRODUCTION & DESIGN',
+            title: 'Production Hub',
+            lead: 'Nơi Production team bắt đầu mọi việc, từ sản xuất đến sáng tạo. Sổ tay và agent skill của team, KV & design guideline từng brand, BCPP Brand Image Studio, Team SOP và thư viện 3D đều mở từ đây. Chế độ sáng/tối và ngôn ngữ đồng bộ liền mạch trên tất cả các app.',
+            promptPh: 'lọc nhanh: hince, bbia, handbook, studio, sop, 3d…',
             openBtn: 'mở app',
             aiKicker: 'GIAO THỨC AI AGENT // ĐIỂM TRUY CẬP ZERO-JS TẬP TRUNG',
             aiDesc: 'AI Agent đọc /studio-registry.json hoặc /llms.txt ngay tại root để điều hướng đúng sang từng app và cây dữ liệu riêng của từng thương hiệu.',
@@ -55,14 +55,14 @@
   );
 </script>
 
-<StudioTopBar activeApp="hub" termPath="~/studio/hub" onToggleMenu={() => { menuOpen = !menuOpen; }} />
+<StudioTopBar activeApp="hub" termPath="~/" onToggleMenu={() => { menuOpen = !menuOpen; }} />
 
 <!-- Phone/tablet drawer (≤1080px), opened by ☰ like every suite app; the hub has no sidebar on desktop. -->
 <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
 <div class="ds-sb-backdrop hub-drawer" class:is-open={menuOpen} onclick={() => { menuOpen = false; }}></div>
-<aside class="ds-sidebar hub-drawer" class:is-open={menuOpen} aria-label="Studio Hub">
+<aside class="ds-sidebar hub-drawer" class:is-open={menuOpen} aria-label="Production Hub">
   <div class="ds-sb-head">
-    <span>TREE // <strong>STUDIO HUB</strong></span>
+    <span>TREE // <strong>PRODUCTION HUB</strong></span>
     <span>[{STUDIO_MODULES.length + SOP_SECTIONS.length}]</span>
   </div>
   <nav class="ds-sb-scroll">
@@ -78,7 +78,7 @@
 </aside>
 
 <main class="hub-page">
-  <!-- Asymmetric Studio Hub Masthead -->
+  <!-- Asymmetric Production Hub Masthead -->
   <section class="hub-hero ds-sheet">
     <div class="hub-hero-grid">
       <div class="hub-hero-left">
@@ -87,7 +87,7 @@
         <p class="hub-lead">{copy.lead}</p>
 
         <div class="hub-prompt">
-          <span class="hub-prompt-pre">studio@hub:~$ open</span>
+          <span class="hub-prompt-pre">production@hub:~$ open</span>
           <input
             bind:value={liveQ}
             class="hub-prompt-in"
@@ -119,7 +119,7 @@
         <div class="hub-matrix">
           <div class="hub-cell">
             <div class="hub-cell-k">MODULES</div>
-            <div class="hub-cell-v">04 APPS</div>
+            <div class="hub-cell-v">{String(STUDIO_MODULES.length).padStart(2, '0')} APPS</div>
           </div>
           <div class="hub-cell">
             <div class="hub-cell-k">ORIGIN</div>
@@ -157,8 +157,8 @@
     </div>
   </section>
 
-  <!-- 4 Connected App Modules -->
-  <section class="hub-grid" id="apps" aria-label="Connected Studio Applications">
+  <!-- Production team app modules -->
+  <section class="hub-grid" id="apps" aria-label="Production team apps">
     {#each filteredModules as mod (mod.id)}
       <article class="hub-card" data-accent={mod.accentStyle} data-module={mod.id}>
         <div class="hub-card-rail">
@@ -236,4 +236,4 @@
   </section>
 </main>
 
-<StudioStatusBar modeLabel="HUB" termPath="~/studio/hub" hintText="1-4 jump" />
+<StudioStatusBar modeLabel="HUB" termPath="~/" hintText="1-5 jump" />

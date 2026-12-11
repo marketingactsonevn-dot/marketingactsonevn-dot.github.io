@@ -190,9 +190,9 @@
       {/each}
     </nav>
 
-    <a class="hub-mark ds-hide-xs" href="/" aria-label="ActsOne Studio Hub Home" title="ActsOne Studio Hub">
+    <a class="hub-mark ds-hide-xs" href="/" aria-label="Actsone Production Hub Home" title="Actsone Production Hub">
       <span class="hub-mark-dot" aria-hidden="true"></span>
-      <span>STUDIO.HUB</span>
+      <span>PRODUCTION.HUB</span>
     </a>
 
     <div class="ds-path" title={termPath}>

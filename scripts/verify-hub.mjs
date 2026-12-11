@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verification Suite for ActsOne Studio Hub (/) — Team SOP now lives in apps/team-sop
+ * Verification Suite for Actsone Production Hub (/) — Team SOP now lives in apps/team-sop
  * Checks zero-JS static endpoints, 56/28px STUDIO.DS shell geometry, 5-app switcher,
  * Daylight/Midnight & VI/EN/KR storage sync,
  * and 0px overflow across 1440 / 1200 / 1080 / 720 / 375px.
@@ -125,7 +125,7 @@ const shell = await ev(`(() => {
   return { tbH: Math.round(tb.getBoundingClientRect().height), sbH: Math.round(sb.getBoundingClientRect().height), apps, cards, skin: document.documentElement.dataset.skin };
 })()`);
 check(shell.tbH === 56 && shell.sbH === 28 && shell.skin === 'neutral', `Shell geometry & neutral skin exact (${shell.tbH}/${shell.sbH}px, skin=${shell.skin})`);
-check(shell.apps.join('|') === '~/|kv|bcpp|studio|sop|3d' && shell.cards === 5, `6-app switcher & 5 module cards rendered`);
+check(shell.apps.join('|') === '~/|kv|handbook|studio|sop|3d' && shell.cards === 5, `6-app switcher & 5 module cards rendered`);
 
 // Theme + lang sync writes canonical STUDIO.DS keys
 await ev(`document.getElementById('theme-toggle').click()`);

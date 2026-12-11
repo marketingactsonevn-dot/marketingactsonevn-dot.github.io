@@ -1,4 +1,4 @@
-/* Studio Hub — actsone.production v1.0 Federated Launcher & Team SOP Styles
+/* Production Hub — actsone.production v1.0 Federated Launcher & Team SOP Styles
  * Zero hardcoded chrome overrides; 100% driven by @actsone/studio-ds tokens.
  */
 
@@ -428,13 +428,13 @@
   .hub-prompt-in { font-size: 12px; }
   .hub-card-body { padding: 16px; }
 }
-/* Phone bar sized like BCPP Knowledge (studio-ds ≤480px). */
+/* Phone bar sized like Actsone Production Handbook (studio-ds ≤480px). */
 @media (max-width: 480px) {
   .hub-topbar { gap: 4px; }
   .hub-topbar .ds-app-switch { height: auto; }
   .hub-lang-btn { height: 30px; padding: 0 6px; font-size: 10.5px; gap: 3px; }
 }
-/* Like BCPP Knowledge: bar links leave the bar at ≤1260px; the drawer and switcher carry them. */
+/* Like Actsone Production Handbook: bar links leave the bar at ≤1260px; the drawer and switcher carry them. */
 @media (max-width: 1260px) {
   .hub-tb-link, .hub-tb-sep { display: none; }
 }
